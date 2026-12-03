@@ -2,6 +2,19 @@
 
 Paseo のエージェントと、ターミナルから codex / claude と同じ感覚で会話する CLI。設計は [DRAFT.md](DRAFT.md)。
 
+## インストール
+
+```sh
+brew install --cask micanis/tap/charla       # Homebrew（macOS / Linux）
+nix profile install github:micanis/charla    # Nix（flake）
+```
+
+Debian / Ubuntu は [Releases](https://github.com/micanis/charla/releases) の `.deb` を `sudo apt install ./charla_*.deb` で入れる。そのほかは同じ場所の `tar.gz` を展開して `charla` を PATH に置く。
+
+## リリース
+
+`v*` のタグを push すると GitHub Actions が GoReleaser を動かし、バイナリ・`.deb`・Homebrew の Cask を公開する。手元での試しビルドは `devbox run -- goreleaser release --snapshot --clean`。
+
 ## ローカルで動かす
 
 ```sh

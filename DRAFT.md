@@ -140,8 +140,11 @@ charla/
 
 ## 配布
 
-- GoReleaser で macOS（arm64 / amd64）と Linux（arm64 / amd64）のバイナリを作り、GitHub Releases に置く。
-- Homebrew tap と Nix flake（`buildGoModule`）を用意する。dotfiles からは flake を参照する。
+- GoReleaser で macOS（arm64 / amd64）と Linux（arm64 / amd64）のバイナリと `.deb` を作り、GitHub Releases に置く（`.goreleaser.yaml`、`v*` タグで `release.yml`）。
+- macOS のバイナリは Developer ID で署名し、公証する（GoReleaser の `notarize.macos`、Linux 上で動く）。
+- Homebrew は `micanis/homebrew-tap` に Cask を置く。
+- apt はリポジトリを持たず、Releases の `.deb` を `apt install ./…deb` で入れてもらう。
+- Nix flake（`buildGoModule`）を用意する。dotfiles からは flake を参照する。CI で `nix build` して vendorHash のずれを検出する。
 - `--version` で、自分のバージョンと対応する Paseo のバージョン範囲を表示する。
 
 ## 進める順番

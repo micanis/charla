@@ -1,5 +1,5 @@
 {
-  "packages": [],
+  "packages": ["goreleaser@latest"],
   "include": [
     "github:micanis/dotfiles?dir=devbox-plugin/go"
   ]
