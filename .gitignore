@@ -1,3 +1,4 @@
 /charla
 /dist/
 *.trace.jsonl
+.env
