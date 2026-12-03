@@ -36,7 +36,8 @@ notarize:
         key_id: "{{ .Env.MACOS_NOTARY_KEY_ID }}"
         key: "{{ .Env.MACOS_NOTARY_KEY }}"
         wait: true
-        timeout: 20m
+        # The first submission for a new Developer ID can take hours.
+        timeout: 2h
 
 checksum:
   name_template: checksums.txt
