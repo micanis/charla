@@ -1,0 +1,6 @@
+{
+  "packages": [],
+  "include": [
+    "github:micanis/dotfiles?dir=devbox-plugin/go"
+  ]
+}

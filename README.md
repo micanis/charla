@@ -5,7 +5,7 @@ Paseo のエージェントと、ターミナルから codex / claude と同じ�
 ## ローカルで動かす
 
 ```sh
-nix develop                      # Go の開発環境
+devbox shell                     # Go の開発環境（direnv があれば cd で自動）
 go build -o charla ./cmd/charla
 ./charla claude                  # 今のフォルダで Claude の新規エージェント
 ./charla claude -c               # 前回の続き（-r で一覧から選ぶ）
@@ -18,6 +18,7 @@ Paseo デーモン（既定 `127.0.0.1:6767`）が同じマシンで動いてい
 ## テスト
 
 ```sh
+golangci-lint run ./...                                    # lint（設定は .golangci.yml）
 go test ./...                                              # 単体テスト（デーモン不要）
 go test -tags integration -run Handshake ./internal/daemon/   # 実デーモンとの互換テスト（エージェントは作らない）
 ```
@@ -37,11 +38,14 @@ CHARLA_PROBE_DIR=/tmp/probe CHARLA_PROBE_OUT=$PWD/testdata/claude_turn.jsonl \
 
 ```toml
 busy_behavior = "ask"   # 実行中に送ったとき: ask / interrupt / queue
-glamour = ""            # Markdown のスタイル（空なら Helix テーマ、なければ背景色から自動）
-helix_theme = ""        # 配色を借りる Helix テーマ（空なら Helix の config.toml の theme、"off" で無効）
+glamour = ""            # Markdown のスタイル名か JSON のパス（空なら charla の配色）
 
-[theme]                 # 個別に上書き（Helix テーマより優先）
+[theme]                 # 個別に上書き（空なら背景色に合わせた charla の配色）
 accent = "#D7875F"
 user = "#87AFD7"
 remote = "#AF87D7"      # 他の端末（スマホなど）から送られた入力
 ```
+
+## ライセンス
+
+MIT（[LICENSE](LICENSE)）

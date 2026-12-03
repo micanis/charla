@@ -4,6 +4,9 @@ import (
 	"strings"
 	"testing"
 
+	"github.com/charmbracelet/lipgloss"
+	"github.com/muesli/termenv"
+
 	"github.com/micanis/charla/internal/config"
 	"github.com/micanis/charla/internal/protocol"
 	"github.com/micanis/charla/internal/timeline"
@@ -48,7 +51,7 @@ func newTestChat() *Chat {
 	return newChat(ChatDeps{
 		Agent:  protocol.AgentSnapshot{ID: "a1", Provider: "claude", Status: protocol.StatusIdle},
 		Config: config.Config{BusyBehavior: config.BusyAsk},
-		Styles: NewStyles(true, config.Theme{}, "notty", nil),
+		Styles: NewStyles(true, config.Theme{}, "notty"),
 	})
 }
 
@@ -138,5 +141,20 @@ func TestCompletionKeys(t *testing.T) {
 	c.applyCandidate()
 	if c.input.Value() != "/compact " {
 		t.Errorf("applied = %q", c.input.Value())
+	}
+}
+
+func TestMarkdownStyleUsesTerminalBackground(t *testing.T) {
+	lipgloss.SetColorProfile(termenv.TrueColor)
+	defer lipgloss.SetColorProfile(termenv.Ascii)
+	for _, dark := range []bool{true, false} {
+		s := NewStyles(dark, config.Theme{}, "")
+		out := newMarkdown(s.Glamour, s.GlamourConfig, 80).Render("`code`\n\n```go\nx := 1\n```")
+		if !strings.Contains(out, "\x1b[") {
+			t.Fatalf("dark=%v: no color at all: %q", dark, out)
+		}
+		if strings.Contains(out, "[48;") {
+			t.Errorf("dark=%v: code has a background: %q", dark, out)
+		}
 	}
 }

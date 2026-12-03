@@ -15,7 +15,6 @@ import (
 	"github.com/micanis/charla/internal/agents"
 	"github.com/micanis/charla/internal/config"
 	"github.com/micanis/charla/internal/daemon"
-	"github.com/micanis/charla/internal/helix"
 	"github.com/micanis/charla/internal/protocol"
 	"github.com/micanis/charla/internal/timeline"
 	"github.com/micanis/charla/internal/ui"
@@ -83,7 +82,7 @@ func run(args []string) error {
 		return err
 	}
 	dark := lipgloss.HasDarkBackground()
-	styles := ui.NewStyles(dark, cfg.Theme, cfg.Glamour, helixTheme(cfg.HelixTheme, dark))
+	styles := ui.NewStyles(dark, cfg.Theme, cfg.Glamour)
 
 	agent, err := resolve(client, styles, launch, cwd)
 	if err != nil {
@@ -115,34 +114,12 @@ func run(args []string) error {
 	}
 }
 
-// helixTheme loads the Helix theme to borrow colors from; nil when there is
-// none. Problems are only reported for a theme named in charla's config:
-// the one from Helix's config may be built in and not on disk.
-func helixTheme(name string, dark bool) *helix.Theme {
-	if name == "off" {
-		return nil
-	}
-	explicit := name != ""
-	if !explicit {
-		n, err := helix.ConfiguredTheme(dark)
-		if err != nil {
-			return nil
-		}
-		name = n
-	}
-	t, err := helix.Load(name)
-	if err != nil && explicit {
-		fmt.Fprintln(os.Stderr, "charla: 警告:", err)
-	}
-	return t
-}
-
 func connect(host, home string) (*daemon.Client, error) {
 	var token string
 	if daemon.IsLocalHost(host) {
 		t, err := daemon.LocalCredential(home)
 		if err != nil {
-			return nil, fmt.Errorf("Paseo のローカル認証情報を読めません（%s）。デーモンは起動していますか？: %w", home, err)
+			return nil, fmt.Errorf("ローカル認証情報を読めません（%s）。Paseo デーモンは起動していますか？: %w", home, err)
 		}
 		token = t
 	}
@@ -164,7 +141,7 @@ func connect(host, home string) (*daemon.Client, error) {
 		URL: daemon.WSURL(host), ClientID: clientID, Token: token, AppVersion: "charla/" + version, Trace: trace,
 	})
 	if err != nil {
-		return nil, fmt.Errorf("Paseo デーモン（%s）に接続できません: %w", host, err)
+		return nil, fmt.Errorf("デーモン（%s）に接続できません: %w", host, err)
 	}
 	return c, nil
 }

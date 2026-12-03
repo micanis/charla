@@ -487,5 +487,5 @@ func (c *Client) trace(dir string, frame []byte) {
 	}{time.Now().Format(time.RFC3339Nano), dir, frame})
 	c.traceMu.Lock()
 	defer c.traceMu.Unlock()
-	c.opts.Trace.Write(append(line, '\n'))
+	_, _ = c.opts.Trace.Write(append(line, '\n')) // tracing must not break the connection
 }

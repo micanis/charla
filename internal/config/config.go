@@ -27,12 +27,8 @@ type Config struct {
 	// Theme overrides colors; values are lipgloss colors ("#rrggbb" or ANSI numbers).
 	Theme Theme `toml:"theme"`
 	// Glamour is a glamour style name ("dark", "light", "dracula", ...) or a
-	// path to a JSON style. Empty means detect from the terminal background.
+	// path to a JSON style. Empty means charla's own style.
 	Glamour string `toml:"glamour"`
-	// HelixTheme takes colors from a Helix theme: empty uses the theme in
-	// Helix's config.toml, "off" disables it, anything else is a theme name.
-	// Theme overrides still win.
-	HelixTheme string `toml:"helix_theme"`
 }
 
 type Theme struct {

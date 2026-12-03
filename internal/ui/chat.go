@@ -59,15 +59,17 @@ type ChatDeps struct {
 
 // ---- messages ----
 
-type updateMsg timeline.Update
-type updatesClosedMsg struct{}
-type commandsMsg []protocol.Command
-type filesMsg []string
-type printMsg string
-type sentMsg struct {
-	resp protocol.SendAgentMessageResponse
-	err  error
-}
+type (
+	updateMsg        timeline.Update
+	updatesClosedMsg struct{}
+	commandsMsg      []protocol.Command
+	filesMsg         []string
+	printMsg         string
+	sentMsg          struct {
+		resp protocol.SendAgentMessageResponse
+		err  error
+	}
+)
 type tickMsg time.Time
 
 // ---- live state ----
